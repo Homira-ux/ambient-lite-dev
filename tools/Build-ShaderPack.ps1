@@ -5,8 +5,8 @@ param([string]$OutputPath)
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 $version = ([IO.File]::ReadAllText((Join-Path $root 'VERSION'))).Trim()
-if ($version -notmatch '^\d+\.\d+\.\d+$') {
-    throw 'VERSION must contain a major.minor.patch version.'
+if ($version -notmatch '^\d+\.\d+\.\d+(?:-mc\d+\.\d+)?$') {
+    throw 'VERSION must contain major.minor.patch, with an optional -mcYEAR.DROP suffix.'
 }
 
 if ([string]::IsNullOrWhiteSpace($OutputPath)) {

@@ -1,5 +1,5 @@
-const int shadowMapResolution = 1536;
-const float shadowDistance = 120.0;
+const int shadowMapResolution = 1024;
+const float shadowDistance = 96.0;
 const float sunPathRotation = 28.0;
 const float shadowDistanceRenderMul = 1.0;
 const bool shadowHardwareFiltering = true;
@@ -22,22 +22,19 @@ float terrainVisibility(vec3 feetPosition, vec3 normal, float alignment) {
         return 1.0;
     }
 
-    float distanceFade = smoothstep(89.0, 115.0, length(feetPosition.xz));
+    float distanceFade = smoothstep(68.0, 92.0, length(feetPosition.xz));
     float edge = max(abs(mapPosition.x - 0.5), abs(mapPosition.y - 0.5));
     float edgeFade = smoothstep(0.42, 0.49, edge);
     float fade = max(distanceFade, edgeFade);
     if (fade >= 1.0) return 1.0;
 
-    vec2 stepSize = vec2(1.14 / float(shadowMapResolution));
-    float visibility = 0.0;
-    for (int y = -1; y <= 1; ++y) {
-        for (int x = -1; x <= 1; ++x) {
-            float weight = float((2 - abs(x)) * (2 - abs(y)));
-            visibility += weight * texture(shadowtex0,
-                vec3(mapPosition.xy + vec2(x, y) * stepSize, mapPosition.z - 0.00032));
-        }
-    }
-
-    return mix(visibility * 0.0625, 1.0, fade);
+    float texel = 0.75 / float(shadowMapResolution);
+    vec2 offset = vec2(texel, -texel);
+    float compareDepth = mapPosition.z - 0.00032;
+    float visibility = texture(shadowtex0, vec3(mapPosition.xy + offset.xx, compareDepth))
+                     + texture(shadowtex0, vec3(mapPosition.xy + offset.xy, compareDepth))
+                     + texture(shadowtex0, vec3(mapPosition.xy + offset.yx, compareDepth))
+                     + texture(shadowtex0, vec3(mapPosition.xy + offset.yy, compareDepth));
+    return mix(0.25 * visibility, 1.0, fade);
 }
 #endif

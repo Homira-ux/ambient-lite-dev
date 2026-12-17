@@ -1,6 +1,6 @@
 # Ambient Lite 開発用
 
-Minecraft Java Edition 1.21.1・26.4向けのIrisシェーダーパックです。オーバーワールドの影、空、霧、水面を描画します。1.2.0では1.1.0の色と水面表現、120ブロックの影の範囲を保ち、影マップとブルームの描画負荷を下げました。
+このブランチはMinecraft Java Edition 26.4専用のAmbient Lite 1.2.1-mc26.4をビルドします。影マップを1024、影の距離を96ブロック、影の参照を1画素あたり4回に調整しました。
 
 ## ビルド
 
@@ -12,7 +12,11 @@ pwsh -NoProfile -File ./tools/Build-ShaderPack.ps1
 
 `VERSION` のバージョンで、Irisにそのまま読み込める `dist/Ambient-Lite-<version>.zip` が作成されます。ZIPをMinecraftインスタンスの `shaderpacks` に置き、ビデオ設定のシェーダーパック画面から選択します。
 
-## 実機確認
+## 1.2.1-mc26.4の実機確認
+
+Java 25、Fabric Loader 0.20.1、Iris 1.12.4、Sodium 0.9.4で、1920×1080のVulkan動作を確認しました。 [公開リリースと計測条件](https://github.com/Homira-ux/ambient-lite/releases/tag/v1.2.1-mc26.4)
+
+## 1.2.0の実機確認
 
 ### Minecraft 26.4
 
